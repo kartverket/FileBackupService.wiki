@@ -6,22 +6,22 @@ When project is compiled, you have to register the binary as a service. This can
 
 #Run script as admin
 
-#Parameters for the new service, change as you like
-$serviceName ="MyFileBackupService"
-$exeFullName= "C:\Users\someone\Source\Repos\FileBackupService\bin\Release\FileBackupService.exe"
-$serviceDisplayName="FileBackupService"
-$serviceDescription="A service for backing up these files..."
+#Parameters for the new service, change as you like  
+$serviceName ="MyFileBackupService"  
+$exeFullName= "C:\Users\someone\Source\Repos\FileBackupService\bin\Release\FileBackupService.exe"  
+$serviceDisplayName="FileBackupService"  
+$serviceDescription="A service for backing up these files..."  
 
 
-#Create and register a new windows service
-  New-Service -Name $serviceName -BinaryPathName $exeFullName -DisplayName $serviceDisplayName -StartupType Automatic -Description $serviceDescription
+#Create and register a new windows service  
+New-Service -Name $serviceName -BinaryPathName $exeFullName -DisplayName $serviceDisplayName -StartupType Automatic -Description $serviceDescription  
 
-  #Start the service
-  Get-Service -Name $serviceName | Start-Service
+#Start the service  
+Get-Service -Name $serviceName | Start-Service  
 
 
-  #Delete the windows service
-  (Get-WmiObject win32_service -Filter "name='MyFileBackupService'").delete()
+#Delete the windows service  
+(Get-WmiObject win32_service -Filter "name='MyFileBackupService'").delete()
 
-## App.config
-AppSettings has to be changed for production environment
+## App.config  
+AppSettings has to be changed for production environment  
