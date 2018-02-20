@@ -24,4 +24,4 @@ Get-Service -Name $serviceName | Start-Service
 (Get-WmiObject win32_service -Filter "name='MyFileBackupService'").delete()
 
 ## App.config  
-AppSettings has to be changed for production environment  
+AppSettings has to be changed for production environment. If you make changes to this file, the service has to be restared for the changes to take place.  
